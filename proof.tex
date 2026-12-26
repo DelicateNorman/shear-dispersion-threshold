@@ -1,0 +1,378 @@
+\documentclass[11pt]{article}
+\usepackage{graphicx}
+\usepackage[T1]{fontenc}
+\usepackage[margin=1in,headheight=16pt]{geometry}
+\usepackage{amsmath,amsthm,newtxtext,newtxmath}
+\usepackage[scaled=.93]{helvet}
+\usepackage{xcolor,fancyhdr,microtype,booktabs}
+\definecolor{ink}{HTML}{16304A}\definecolor{green}{HTML}{00685E}
+\usepackage[colorlinks,urlcolor=green,linkcolor=green,citecolor=green,
+pdftitle={When does a stripe optimize shear dispersion?},pdfauthor={Xinglang Zhang and Zhiqing Cui}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{green}TRANSPORT \quad / \quad SHEAR DISPERSION}
+\fancyhead[R]{\sffamily\small\color{ink}Zhang and Cui \quad / \quad 26 December 2026}
+\fancyfoot[R]{\sffamily\color{green}\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{.52em}\raggedbottom
+\newcommand{\page}[1]{\clearpage{\LARGE\bfseries\color{ink}#1\par}\medskip}
+\newcommand{\subt}[1]{\par\medskip{\large\bfseries\color{green}#1\par}}
+\newcommand{\R}{\mathbb R}\newcommand{\E}{\mathbb E}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\ee}{\mathrm e}
+\DeclareMathOperator{\erf}{erf}\DeclareMathOperator{\erfc}{erfc}
+\renewcommand{\labelitemi}{\(\bullet\)}
+\begin{document}
+\newcommand{\av}[1]{\left\langle #1\right\rangle}
+\newcommand{\ip}[2]{\left\langle #1,#2\right\rangle}
+\newcommand{\dn}{\operatorname{dn}}
+\newcommand{\sn}{\operatorname{sn}}
+\newcommand{\sech}{\operatorname{sech}}
+\newcommand{\Tr}{\mathbb T}
+{\Huge\bfseries\color{ink}When does a stripe optimize\\[2pt]shear dispersion?\par}
+\medskip
+{\large Xinglang Zhang (Independent Researcher) and Zhiqing Cui (HKUST)}
+\par Equal contributions. Research note for review, 26 December 2026.
+
+\subt{A transport question}
+A parallel shear advects a diffusing tracer. Among zero-mean shears with fixed root mean square speed on a rectangular periodic cross section, which maximizes the exponential growth rate of a displacement moment? A shear depending on just one transverse coordinate is called a stripe. We ask if the first transverse loss of local optimality also marks the global transition.
+
+We parametrize a family by the elliptic parameter $0<m<1$. The coordinate periods are $2K(m)$ and $2\pi/\sqrt c$, where increasing $c$ makes the second direction narrower. At the tilt specified in Section 1 a distinguished stripe has a neutral transverse mode at
+\[
+ \boxed{c_*(m)=2-m+2\sqrt{1-m+m^2}.}
+\]
+Is this stripe globally optimal at $c=c_*(m)$ for every $m$? We submit the following partial results.
+\begin{itemize}
+\item It is optimal among profiles depending only on the first coordinate. For $c<c_*$ a two-coordinate perturbation beats it.
+\item At $c=c_*$ it is a strict local optimum modulo translation. In the reduced variational problem the neutral transverse direction has a positive fourth-order deficit even after relaxation of the other modes.
+\item For each $m$ a global transition cost $c_{\rm g}\ge c_*$ exists. We prove $c_{\rm g}=c_*$ for all sufficiently small $m$ and for all $m$ sufficiently close to one. We have no explicit cutoffs for these neighborhoods.
+\end{itemize}
+\begin{center}
+\includegraphics[width=.98\linewidth]{flow.png}
+\end{center}
+The open possibility is a distant competing profile at intermediate $m$. We give a finite Fourier test for such a competitor.
+
+\page{1 \quad From tracer motion to a sharp inequality}
+Set molecular diffusivity to one. Write $x$ for the first transverse position of period $2K$ and $y$ for the second position multiplied by $\sqrt c$, of period $2\pi$. Angle brackets denote the normalized spatial integral. A smooth real shear $U(x,y)$ acts in the unbounded axial direction, with $\av{U}=0$, $\av{U^2}=1$. The transverse diffusion generator is $\partial_x^2+c\partial_y^2$. The axial displacement is
+\[
+ Z_t=\int_0^t U(X_s,Y_s)\,\dd s+\sqrt2\,W_t,
+\]
+with independent standard axial Brownian motion $W$ and uniform initial transverse position. For tilt $q>0$, Feynman--Kac and the positive principal eigenfunction give
+\[
+ \lim_{t\to\infty}t^{-1}\log \mathbb E\exp(qZ_t)
+ =q^2+\lambda_{\max}(\partial_x^2+c\partial_y^2+qU).
+\]
+The first term is independent of the shear. Rayleigh's principle and optimization over $U$ give the optimum of the second term as
+\begin{align*}
+ \Lambda(c)&=\sup_{0\ne f\in H^1_{\rm per}(\R^2/\Gamma;\R)}
+ \frac{q\sqrt{B(f)}-D_c(f)}{N(f)},\\
+ N(f)&=\av{f^2},\quad B(f)=\av{f^4}-N(f)^2,\quad
+ D_c(f)=\av{f_x^2+c f_y^2},
+\end{align*}
+where $\Gamma$ denotes the period lattice in $(x,y)$. Indeed the maximizing normalized shear for fixed smooth $f$ with $B>0$ is $(f^2-N)/\sqrt B$, by Cauchy--Schwarz. Smooth approximation suffices for the supremum.
+
+\subt{Parameters and the proposed inequality}
+Here $K=K(m)$ and $E=E(m)$ are the complete elliptic integrals with integrands $(1-m\sin^2\theta)^{-1/2}$ and $(1-m\sin^2\theta)^{1/2}$ on $[0,\pi/2]$. Use the parameter convention, with modulus $\sqrt m$. Set
+\[
+ d(x)=\dn(x\mid m),\quad h=1-m,\quad \omega=2-m,\quad
+ R=E/K,\quad S=(2\omega R-h)/3-R^2.
+\]
+Fix $q=2\sqrt S$ and $\lambda=\omega-2R$. The question is whether for every $m$ at $c=c_*$,
+\[
+ D_c(f)+\lambda N(f)\ \ge\ 2\sqrt{S B(f)}\qquad \text{for all real periodic }f.
+\]
+
+\page{2 \quad The one-dimensional maximizer}
+The elementary elliptic identities are
+\[
+ d''=\omega d-2d^3,\quad (d')^2=-d^4+\omega d^2-h,\quad
+ d(x+K)d(x)=\sqrt h,\quad \av{d^2}=R .
+\]
+They follow from the elliptic amplitude substitution, with the shift identity also following by the initial value problem for $\sqrt h/d$. Averaging the derivative of $d^{2j-1}d'$ gives, with $M_i=\av{d^{2i}}$,
+\[
+ M_0=1,\quad M_1=R,\quad
+ (2j+1)M_{j+1}=2j\omega M_j-(2j-1)hM_{j-1}\quad(j\ge1).
+\]
+Thus $B(d)=S>0$. The equation for $d$ gives equality in Section 1 for every $c$, and $U_*=(d^2-R)/\sqrt S$ has positive eigenfunction $d$ with eigenvalue $\lambda$. Pairing $d^2$ with $h/d^2$ gives $R>\sqrt h$ by strict arithmetic--geometric mean and $2R<1+h$ since $z+h/z<1+h$ on $h<z<1$. In particular $\lambda>0$.
+
+\subt{Attainment}
+Normalize $N(f)=1$. On the fixed torus $\|f\|_4^2\le C(1+\sqrt{D_c(f)})$ by two-dimensional interpolation. Maximizing sequences are bounded in $H^1$, and compactness in $L^4$ gives attainment. One can take $f\ge0$ and $B>0$ since $\lambda>0$. The Euler equation, elliptic regularity and positivity give a smooth strictly positive maximizer. The argument works also in the one-coordinate subspace. Rescale its amplitude so that $B(f)=S$. At a stationary value $\Lambda$ its equation becomes
+\[
+ -f_{xx}-cf_{yy}+(\Lambda+2N(f))f=2f^3.
+\]
+
+\subt{One oscillation}
+In one dimension let $a>b_0>0$ be the maximum and minimum of a nonconstant positive solution. The first integral is $f'^2=(a^2-f^2)(f^2-b_0^2)$ and hence $f=a\,\dn(a(x-x_0)\mid \mu)$ with $\mu=1-b_0^2/a^2$. A maximizing solution cannot repeat more than once on the period. Stretching just one repeat to the whole period preserves the value distribution and strictly reduces gradient cost. Thus $a=K(\mu)/K(m)$. We show next that the variance constraint forces $\mu=m$.
+
+\page{3 \quad Monotonicity at fixed period}
+Write $F_\mu=(K(\mu)/K(m))\,\dn(K(\mu)x/K(m)\mid\mu)$ and $\kappa=K(\mu)/K(m)$. Keep the reference interval fixed. For this page put
+\[
+ \Omega=\kappa^2(2-\mu),\quad M=N(F_\mu)=\kappa^2R_\mu,\quad
+ R_\mu=E(\mu)/K(\mu),\quad H=1-\mu.
+\]
+A dot denotes differentiation in $\mu$. Differentiating the complete integrals gives $\dot K/K=(R_\mu-H)/(2\mu H)$ and $\dot E=(E-K)/(2\mu)$. Consequently
+\begin{align*}
+ \dot M&=\kappa^2\frac{R_\mu^2-H}{2\mu H}>0,\\
+ \dot\Omega&=\kappa^2\frac{(1+H)R_\mu-2H}{\mu H}>0,\\
+ \dot\Omega-2\dot M&=\kappa^2\frac{(1-R_\mu)(R_\mu-H)}{\mu H}>0 .
+\end{align*}
+The strict inequalities follow from $\sqrt H<R_\mu<1$. Differentiating the differential equation yields
+\[
+ (-\partial_x^2+\Omega-6F_\mu^2)\dot F_\mu=-\dot\Omega F_\mu .
+\]
+Testing against $F_\mu$ gives $4\av{F_\mu^3\dot F_\mu}=\dot\Omega M$. Hence $\frac{\dd}{\dd\mu}B(F_\mu)=M(\dot\Omega-2\dot M)>0$. This proves the one-dimensional claim, uniquely up to translation and nonzero scalar multiples in the quotient.
+
+\subt{Longitudinal second variation}
+Write $L=-\partial_x^2+\omega-6d^2$ on the first circle. Its even sector has one negative eigenvalue and no zero eigenvalue, and its odd sector has simple lowest eigenvalue zero with eigenfunction $d'$. Indeed the odd problem on $[0,K]$ is Dirichlet and $d'$ has no internal zeros. In the even Neumann problem put $\Delta=\sqrt{1-m+m^2}$. Direct substitution gives
+\[
+ w_\pm=1-(1+m\pm\Delta)\sn^2(x\mid m),\qquad Lw_\pm=(-\omega\pm2\Delta)w_\pm.
+\]
+Here $w_-$ is positive, $w_+$ has one interior zero, and $2\Delta>\omega$. Sturm oscillation gives the assertion. In particular $w=w_-$ and $Lw=-c_*w$.
+
+\page{4 \quad Which modes can compete?}
+Let $P_d$ denote orthogonal projection off $d$ on the first circle, and $T=P_d L P_d$ restricted to $d^\perp$. Its form is positive with a gap on the space also orthogonal to $d'$. In fact on the even sector Section 3 gives
+\[
+ \ip{d}{L^{-1}d}=-\dot M/(2\dot\Omega)<0
+ \quad\text{at }\mu=m.
+\]
+The vector $L^{-1}d$ is a negative direction form-orthogonal to $d^\perp$. The index is one, so the restriction is nonnegative. A zero direction in the restriction would have $Lz$ proportional to $d$, impossible for nonzero $z\perp d$ by the displayed strict sign. The odd sector follows from Section 3. Compact resolvent and the bounded potential upgrade the gap to an $H^1$ estimate.
+
+\subt{A homogeneous deficit}
+Use $A(f)=D_c(f)+\lambda N(f)$ and define
+\[
+ \mathcal D(f)=\frac{A(f)^2-4S B(f)}{8S}.
+\]
+It has the sign of the desired inequality since $\lambda>0$. Near $d$ fix scale and translation so that $f=d+u$, $\av{du}=\av{d'u}=0$. This is possible by the implicit function theorem applied to the two inner products with the smooth translated profile and its derivative. Put $J(u)=\av{d^3 u}$. Expansion using $A(d)=2S$ gives exactly $\mathcal D(d+u)=Q(u)+C(u)+F(u)$, with
+\begin{align*}
+ Q(u)&=\tfrac12\av{u(L-c\partial_y^2)u}+2J(u)^2/S,\\
+ C(u)&=J(u) A(u)/S-2\av{d u^3},\\
+ F(u)&=A(u)^2/(8S)-\av{u^4}/2+N(u)^2/2 .
+\end{align*}
+All operator pairings can be understood in the form sense. The rank-one correction affects only the $y$-independent component.
+
+For $c<c_*$, taking $u=\epsilon w\cos y$ gives a strictly negative quadratic term. For $c>c_*$ there is a gap in every direction after gauge fixing. At equality the kernel consists of $w\cos y$ and $w\sin y$ and there is a gap on their orthogonal complement. The rest of the local analysis takes place at equality.
+\page{5 \quad Relaxation of the stable modes}
+Translate $y$ so the kernel component is $a v$, with $v=w\cos y$. Write $u=a v+z$ with $z$ orthogonal to both kernel modes and satisfying the gauges from Section 4. The leading expression under $z=O(a^2)$ is
+\[
+ Q(z)+a^2 C'(v)z+a^4 F(v),\qquad
+ F(v)=\frac{A_v^2}{8S}-\frac3{16}\av{w^4}+\frac{p^2}2,
+\]
+where $p=\av{w^2}/2$ and $A_v=A(v)=3\av{d^2w^2}-2Rp$ by the eigenvalue equation. Here $C(v)=0$. The linear term $C'(v)z$ uses only $z_0$ and $z_2$, the constant and $\cos 2y$ coefficients of $z$. Explicitly it is
+\[
+ (A_v/S)\ip{d^3}{z_0}-3\ip{dw^2}{z_0}
+ -\tfrac32\ip{dw^2}{z_2}.
+\]
+The second harmonic has quadratic cost $\ip{z_2}{(L+4c_*)z_2}/4$. Since $L+4c_*\ge3c_*$, relaxing it can reduce the quartic coefficient by at most $3\av{d^2w^4}/(4c_*)$.
+
+\subt{The mean mode}
+Set
+\[
+ b=\frac3{1+m+\Delta},\quad w=1-b+bd^2,\quad
+ g=M_2/R,\quad W=d^3-gd,\quad k=-6(1-b)b+(2g-4\omega)b^2 .
+\]
+The identity $Ld^3=-8\omega d^3+6d^5+6hd$ and $Ld=-4d^3$ give
+\[
+ TW=(-8\omega+4g)W+6P_d d^5 .
+\]
+The linear functional on $z_0$ therefore pairs it with
+$(A_v/S+k)W-b^2TW/2$. The quadratic cost is
+\[
+ \tfrac12\ip{z_0}{Tz_0}+\tfrac2S\ip{W}{z_0}^2.
+\]
+Complete squares separately in the $T$ form and in $\ip{W}{z_0}$. The reduction of the quartic coefficient is at most
+\[
+ \frac{b^4}8\ip{W}{TW}+\frac S8(A_v/S+k)^2 .
+\]
+These estimates allow arbitrary functions in the stable subspace.
+
+\page{6 \quad A positive fourth-order margin}
+After both reductions, the remaining quartic coefficient is bounded below by $R V$, where
+\begin{align*}
+ R V={}&-\frac{A_v k}4-\frac{Sk^2}8-\frac{b^4}8\ip{W}{TW}
+ -\frac3{16}\av{w^4}+\frac{p^2}2-\frac{3\av{d^2w^4}}{4c_*},\\
+ \ip{W}{TW}={}&(-8\omega+4g)(M_3-gM_2)+6(M_4-gM_3).
+\end{align*}
+We give an exact polynomial certificate for $V\ge17/63$. Use $1<b<3/2$ and put
+\[
+ h=\frac{(b-1)(3-b)}{b(2-b)},\quad
+ b=\frac{2+3X}{2+2X},\quad X>0,\quad
+ D=5040(1+X)^6(2+X)^2.
+\]
+Substitute the moment recurrence from Section 2 through $M_5$ and use $c_*=\omega+2(3/b-2+h)$. The result is
+\[
+ V=\frac{17}{63}+\frac{X P(X)}{D(X+2)}
+ +\frac{3X+2}{D(3X+4)}
+ \left(R Q_1(X)+(R-h/R)Q_2(X)\right).
+\]
+Here the three polynomials have coefficients as follows. All entries are positive and $R>\sqrt h$.
+\begin{center}
+\begin{tabular}{rrrr}
+\toprule
+Power & $P$ & $Q_1$ & $Q_2$\\\midrule
+0&13248&14720&5440\\
+1&101064&109896&56424\\
+2&338356&358980&238260\\
+3&648918&672432&547248\\
+4&779487&792912&756888\\
+5&600548&604908&650052\\
+6&289971&292506&340014\\
+7&80322&82152&99288\\
+8&9791&10269&12411\\
+\bottomrule
+\end{tabular}
+\end{center}
+For a short way to check the expansion, treat $R$ as formal. The polynomial $R V$ has degree at most two in $R$. Its constant term divided by $-h$ gives the multiplier of $R-h/R$ in $V$. Its linear term gives the part independent of $R$, and the quadratic term gives the sum of the other multipliers. The script \texttt{algebra.py} performs these operations exactly.
+
+\page{7 \quad Local optimality and a global threshold}
+On the stable subspace $Q(z)\ge\eta\|z\|_{H^1}^2$ for fixed $m$, with $\eta>0$. In Section 5, the omitted terms of the exact polynomial expansion are
+\[
+ O\left((|a|+\|z\|_{H^1})(a^4+\|z\|_{H^1}^2)\right)
+\]
+locally, by the $H^1$ to $L^4$ embedding and Young's inequality. The leading expression is at least $(17R/63)a^4$ by Sections 5--6. It is also at least $\eta\|z\|_{H^1}^2/2-C_0a^4$ by bounding the linear term. Taking a small positive fraction of this second estimate and the rest of the first gives
+\[
+ \mathcal D(d+u)\ \ge\ C_m(a^4+\|z\|_{H^1}^2)
+\]
+for sufficiently small perturbations, with $C_m>0$. The fourth power cannot be lowered in the kernel direction since $\mathcal D(d+a v)=a^4 F(v)$.
+
+This proves strict local optimality in the quotient up to scale and translation. It also gives local optimality for the shear itself in the smooth class with, for example, the uniform topology. Uniformly convergent shears have convergent positive normalized principal eigenfunctions in $H^1$, by the variational principle, compactness and simplicity. Equality in the shear optimization step then forces the indicated translate.
+
+\subt{Global transition}
+At a fixed $m$ the optimum $\Lambda(c)$ is a nonincreasing convex function of $c>0$ as a supremum of affine functions. It is finite and therefore continuous. It is always at least $\lambda$. For sufficiently large $c$ equality holds. Indeed if a sequence $c_j\to\infty$ admitted improvements, positive maximizers with $N=1$ would have bounded $D_{c_j}$ by the interpolation estimate of Section 2 applied with cost one. Every limit is independent of $y$. Compactness in $L^4$ and the one-dimensional optimal value imply that the limit is a normalized translate of $d$. The gradient costs must converge to its cost, forcing strong $H^1$ convergence. But already at $c_*$ a neighborhood of the stripe admits no improvement, a contradiction.
+
+It follows that the equality set is $[c_{\rm g},\infty)$ with finite $c_{\rm g}\ge c_*$. If $c_{\rm g}>c_*$, compactness of optimizers approaching it from below yields a nonstripe co-optimizer there. Local isolation rules out convergence to the stripe because every improvement would also improve at $c_*$. The competing optimizer cannot depend only on $y$. Indeed $c_*>(\pi/K)^2$ by $c_*>2\omega$ and Jensen's inequality $K\ge(\pi/2)\sqrt{2/\omega}$. Moving such a profile to the longer direction strictly reduces cost.
+\page{8 \quad Global optimality near the square}
+We now prove $c_{\rm g}=c_*$ for sufficiently small $m>0$. Work at $c_*$, set $X=\pi x/K$ and use the fixed square of periods $2\pi$. Divide the objective by $(\pi/K)^2$ and denote the scaled tilt and cost by
+\[
+ \epsilon=q(K/\pi)^2,\qquad \rho=c_*(K/\pi)^2.
+\]
+From $2K/\pi=1+m/4+9m^2/64+O(m^3)$ and $2E/\pi=1-m/4-3m^2/64+O(m^3)$ we have
+\[
+ \epsilon^2=m^2/32+O(m^3),\qquad \rho=1+9\epsilon^2+O(\epsilon^3).
+\]
+Thus $\rho$ is analytic in $\epsilon$ near zero by taking the branch with positive first derivative of $\epsilon(m)$ at zero.
+
+\subt{Compactness at small tilt}
+For a positive maximizer initially normalized to $N=1$, put $D_\rho=\av{f_X^2+\rho f_y^2}$ in the new variables. With $\bar f=\av f$, projection off constants and Poincar\'e--Sobolev give
+\[
+ \sqrt{B(f)}\le\|(f-\bar f)(f+\bar f)\|_2
+ \le C\sqrt{D_\rho}(1+\sqrt{D_\rho}).
+\]
+Positivity of the optimum implies $D_\rho=O(\epsilon^2)$ and $\bar f\to1$. Fix scale by setting the mean to one. Write $f=1+\epsilon u$, with $\av u=0$ and $u$ bounded in $H^1$. Dividing the scaled quotient by $\epsilon^2$ gives
+\[
+ \mathcal J_\epsilon(u)=
+ \frac{\sqrt{4r^2+4\epsilon\av{u^3}+\epsilon^2 B(u)}-D_\rho(u)}
+ {1+\epsilon^2r^2},\qquad r^2=N(u).
+\]
+Uniformly on bounded sets it tends to $2r-D_1(u)$, whose maximum is one, attained just on the unit sphere of the first real Fourier eigenspace $\mathcal E$. Indeed
+\[
+ 1-(2r-D_1(u))=(r-1)^2+D_1(u)-r^2 .
+\]
+The gap to the next frequency forces all maximizers to approach that sphere strongly in $H^1$. The limiting sphere consists of all independent phase shifts of
+\[
+ v_s=\sqrt{2(1-s)}\cos X+\sqrt{2s}\cos y,\qquad 0\le s\le1.
+\]
+
+\page{9 \quad Resolving the degenerate sphere}
+Write $u=r_0 v+z$ with $v$ on the unit sphere of $\mathcal E$, $r_0$ close to one and $z$ orthogonal to constants and $\mathcal E$. The Hessian of $\mathcal J_0$ in $(r_0,z)$ has blocks $-2$ and $-2(-\Delta_{\rm sq}-1)$, where $\Delta_{\rm sq}$ is the square Laplacian. They are strictly negative and give an isomorphism to the dual of the normal space. The analytic implicit function theorem therefore solves the normal critical equations uniquely near the sphere, uniformly by compactness. The reduced value is analytic in $\epsilon$ and $v$. Every maximizer comes from this reduction for small $\epsilon$.
+
+Independent translations leave only the squared amplitude fraction $s$ as a parameter. The reduced value $J_\epsilon(s)$ is analytic also at the endpoints. For example near $s=0$, invariance under translating $y$ by $\pi$ makes it even in $\sqrt s$, and the analogous symmetry applies at one. Consequently expansions in $\epsilon$ have uniform $C^2([0,1])$ remainders in $s$.
+
+\subt{The second-order selection}
+The first-order perturbation is $\av{u^3}/r$. It vanishes on the sphere, as does its radial derivative. Its derivative on $z$ there pairs with $3(v^2-1)$. Hence normal optimization contributes at order $\epsilon^2$ the quantity
+\[
+ \tfrac94\ip{v^2-1}{(-\Delta_{\rm sq}-1)^{-1}(v^2-1)} .
+\]
+For $v=v_s$, put $a=s(1-s)$. The function $v^2-1$ is
+$(1-s)\cos 2X+s\cos 2y+4\sqrt a\cos X\cos y$.
+Its squared norm is $1/2+3a$. The direct second-order term and the normal correction sum to
+\[
+ \frac{1/2+3a}{4}-1-9s+\frac94\left(\frac{1-2a}{6}+4a\right)
+ =-\tfrac12-9s^2 .
+\]
+Thus $J_\epsilon$ is strictly concave for sufficiently small positive $\epsilon$.
+
+\subt{An exact derivative}
+The mean-normalized stripe belongs to the branch at $s=0$. This follows from the same compactness argument in the one-coordinate class, and full stationarity. Its transverse null vector $w\cos y$ has zero mean and a nonzero projection onto the $\cos y$ direction because $w>0$. It is in the kernel of the quotient Hessian as well, since the deficit equals the quotient gap times a positive smooth factor near equality. Differentiation of the normal equations then gives zero reduced second derivative in the $\sqrt s$ coordinate, as detailed next.
+
+\page{10 \quad From a zero mode to an endpoint maximum}
+At $s=0$ let $\tau=\sqrt s$ vary through zero using the signed amplitude parametrization. In the coordinates $(\tau,r_0,z)$ the tangent in the $\tau$ direction projects to a nonzero multiple of $\cos y$ in $\mathcal E$. The two phase directions can be fixed by restricting to even functions in both coordinates. The full null vector, after rescaling by a constant, is then $(1,\xi)$ where $\xi$ is normal. If the Hessian blocks are $H_{\tau\tau},H_{\tau n},H_{n\tau},H_{nn}$, then
+\[
+ \xi=-H_{nn}^{-1}H_{n\tau},\qquad
+ H_{\tau\tau}-H_{\tau n}H_{nn}^{-1}H_{n\tau}=0 .
+\]
+The left side of the second identity is the second derivative after normal optimization and equals $2J_\epsilon'(0)$. Therefore $J_\epsilon'(0)=0$ exactly. Strict concavity makes zero the unique maximizing $s$. This proves the first endpoint regime, including uniqueness of the optimizing shear up to translation.
+
+\subt{The other endpoint}
+For $m\uparrow1$ the first period $\ell=2K$ tends to infinity, while
+\[
+ c_*\to3,\qquad \lambda\to1,\qquad \ell R\to2,\qquad
+ \sigma:=\ell S\to4/3 .
+\]
+In Sections 10--12 use integrals $I(f)=\int f\,\dd x\,\dd y/(2\pi)$ over one period, with the first coordinate centered at zero, and the same measure on the limiting cylinder. Write
+\[
+ A_\ell(f)=I(f_x^2+c_*f_y^2+\lambda f^2),\qquad
+ B_\ell(f)=I(f^4)-I(f^2)^2/\ell .
+\]
+The target becomes $A_\ell(f)\ge2\sqrt{\sigma B_\ell(f)}$. The profile $d$ tends to $d_\infty=\sech x$ strongly in $H^1$ on the expanding intervals, meaning the norm of the difference there tends to zero. Indeed there is local convergence by the differential equation. The squared masses converge to 2 and the derivative integrals converge to $2/3$ by $I(d_x^2)=2I(d^4)-\omega I(d^2)$ and Section 2. These are precisely the limiting integrals. The same argument using the equation or the polynomial identities gives strong convergence of $d'$ in $H^1$ and $w$ to $\sech^2 x$ in $H^1$ (use $\ell(1-b)^2\to0$).
+
+\page{11 \quad A uniform neighborhood on long tori}
+We claim that the local result of Section 7 has a neighborhood of fixed size for $m$ sufficiently close to one when measured in the unnormalized $H^1$ norm using $I$.
+
+\subt{A uniform spectral gap}
+In the limit the first-coordinate operator is
+\[
+ L_\infty=-\partial_x^2+1-6\sech^2x .
+\]
+It has positive ground state $\sech^2x$ at $-3$ and a simple zero eigenfunction $d_\infty'$ with one zero. These functions and one-dimensional oscillation theory leave just one negative direction, with essential spectrum starting at one. For the mass constraint, differentiate $\sqrt\Omega\,\sech(\sqrt\Omega x)$ at $\Omega=1$ as in Section 3. Its squared mass is $2\sqrt\Omega$ and therefore $(d_\infty,L_\infty^{-1}d_\infty)=-1/2$ in the even sector. The argument of Section 4 gives strict coercivity after removing $d_\infty,d_\infty'$ in the mean mode. For the first transverse frequency the operator is $L_\infty+3$ and only the ground state needs removing.
+
+These gaps persist uniformly. Otherwise in one of these sectors take functions of $L^2$ norm one satisfying the orthogonality conditions with form tending to zero. They are bounded in $H^1$ and converge weakly locally along a subsequence, strongly in local $L^2$. The constraints pass by the strong profile convergence. The potential integrals with $d^2$ converge since the profile decreases on $[0,K]$ with uniformly small tails beyond a large fixed distance. The lower limit of the form is at least its limiting form on the weak limit plus the missing squared mass times $1$ or $4$, respectively. This follows by lower semicontinuity of the derivative norm and the constant part of the potential. Either a nonzero limit or missing mass forces strict positivity. Higher transverse modes have a uniform gap directly from $L\ge-c_*$. The bounded potential again gives $H^1$ control.
+
+\subt{Uniform fourth-order estimate}
+Multiply the expansion in Section 4 by $\ell$. Its deficit is now $A_\ell^2/(8\sigma)-B_\ell/2$. All its multilinear forms are uniformly bounded, since $H^1$ embeds into $L^4$ uniformly by local estimates on overlapping strips of bounded size, $\sigma$ stays positive, and the profiles are bounded in the integral norms. The fourth-order lower bound becomes $17\ell R/63$, bounded away from zero. The two estimates of Section 7 therefore work uniformly. The gauge choice is also uniform since $I(d^2)$ and $I((d')^2)$ stay positive and the derivatives of the translated profiles are bounded in $L^2$ through order three by the differential equation.
+
+\page{12 \quad Global optimality near the cylinder}
+On $\R\times\Tr_{2\pi}$ let $A_\infty(f)=I(f_x^2+3f_y^2+f^2)$. We use the sharp cylinder theorem of Dolbeault, Esteban and Loss [4], Corollary 1.3. In their notation take dimension two, exponent four and $\Lambda=1/3=4/(4^2-4)$, with longitudinal coordinate $\sqrt3\,x$. Evaluating on $\sech x$ fixes the normalization:
+\[
+ I(f^4)\le (3/16) A_\infty(f)^2 .
+\]
+The nonnegative nonzero optimizers are translates and multiples of $d_\infty$. Positivity of an optimizer follows also from its elliptic equation.
+
+\subt{No escape of a competing shape}
+Suppose a sequence $m\uparrow1$ has strictly better competitors at $c_*$. Take nonnegative ones and scale to $A_\ell(f)=1$. Then $\liminf I(f^4)\ge3/16$. Conversely every sequence with bounded $A_\ell$ satisfies
+\[
+ I(f^4)\le (3/16) A_\ell(f)^2+o(1).
+\]
+To see this, choose a unit-width strip with $H^1$ norm squared and fourth integral $O(1/\ell)$ by averaging. Cut off to zero in its middle with bounded derivative, unwrap there and extend by zero. The lost fourth integral and energy change are $o(1)$. Apply the cylinder inequality using convergence of the coefficients.
+
+The cut functions on the cylinder have $A_\infty\to1$ and fourth integral tending to $3/16$. After translation they converge strongly along a subsequence. Here are details. On each unit strip $J$ local interpolation gives
+$\|f\|_{4,J}^4\le C\|f\|_{2,J}^2\|f\|_{H^1,J}^2$. Summing shows some strip carries a fixed positive squared mass. Translate it to the origin and extract a nonzero weak limit $g$ by local compactness. The energy splits into $a=A_\infty(g)$ and $1-a+o(1)$ on the remainder. The fourth integrals split as well by local strong $L^4$ convergence and the small $L^4$ tail of $g$ in all mixed products. The cylinder inequality gives $1\le a^2+(1-a)^2$, hence $a=1$. This proves strong convergence and equality for $g$.
+
+The distances from the center to both cut ends tend to infinity, since the limiting optimizer is positive everywhere. Undoing the cut costs $o(1)$ in $H^1$. Centering the original periods at the translated peak thus gives convergence to a fixed multiple of $d$, using the small tails and Section 10. This contradicts Section 11. It proves the second endpoint regime.
+\page{13 \quad A checkable disproof format}
+A strict failure of the proposed inequality can always be exhibited by a real trigonometric polynomial, by $H^1$ approximation and continuity. In coordinates $X=\pi x/K$ and $y$ of period $2\pi$, the dependence on $m$ is continuous for fixed coefficients. One can thus use rational $m$ and rational real and imaginary parts of the coefficients. Clear a common denominator since the quotient is homogeneous.
+
+Write $f=\sum_{a,b} z_{ab}\exp(\mathrm i(aX+by))$ with integer frequency indices. Take $z_{-a,-b}=\overline z_{a,b}$. Compute
+\begin{align*}
+ N&=\sum|z_{ab}|^2,\qquad
+ D_c=(\pi/K)^2\sum a^2|z_{ab}|^2+c\sum b^2|z_{ab}|^2,\\
+ B&=\sum_{(a,b)\ne(0,0)} |(z*z)_{ab}|^2 .
+\end{align*}
+The convolution uses Gaussian integers. Only the parameter-dependent constants and square root need numerical enclosures. The checker \texttt{fourier.py} requires an improvement over $\lambda$ by a specified positive rational margin, with ratio $c/c_*=1$ in challenge mode. Raise the precision if necessary. No fixed input size or working precision is guaranteed to resolve every possible counterexample.
+
+\subt{Strict tests on the known side}
+The archive includes 14 examples at $c/c_*=97/100$. For $m=4/5$ the trial quotient exceeds $\lambda$ by more than $0.0001352$. The associated physical shear, shown on page one, has principal eigenvalue at least this trial value. A fifteenth example takes $m=1/2$ and $c/c_*=1-10^{-12}$. Its improvement is between $9.84$ and $9.85$ times $10^{-27}$. All fifteen fail the same test with the ratio changed to one.
+
+An independent check integrates each even trial on a tensor grid and computes the elliptic constants by the arithmetic-geometric mean. The numerical search used even modes up to frequency 23 in each variable at 14 parameters, three ratios and six starts each. No winning example at the critical ratio was certified. Such a search cannot exclude a different competitor. The default verifier accepts general phases in challenge mode.
+
+\page{14 \quad Context and open range}
+\begin{enumerate}
+\item P.\ H.\ Haynes and J.\ Vanneste, \href{https://arxiv.org/abs/1401.6665v1}{Dispersion in the large-deviation regime. Part I: shear flows and periodic flows}. Section 3, in particular Eq.\ (3.4), gives the tilted shear eigenproblem and discusses its probabilistic interpretation. Here we change the cross section and optimize the shear.
+\item M.\ Kahlen, A.\ Engel and C.\ Van den Broeck, \href{https://arxiv.org/abs/1611.08132v1}{Large deviations in Taylor dispersion}. This gives a complementary empirical-distribution treatment for prescribed velocity profiles.
+\item S.\ Gustafson, S.\ Le Coz and T.-P.\ Tsai, \href{https://arxiv.org/abs/1606.04215v2}{Stability of periodic waves of 1D cubic nonlinear Schr\"odinger equations}. See Proposition 3.2 and Section 4 for the periodic focusing variational problem and linearized operators. We need a fixed variance of the squared profile, and allow a second periodic direction.
+\item J.\ Dolbeault, M.\ J.\ Esteban and M.\ Loss, \href{https://arxiv.org/abs/1506.03664v1}{Rigidity versus symmetry breaking via nonlinear flows on cylinders and Euclidean spaces}. We use Eq.\ (1.6) and Corollary 1.3 at the Felli--Schneider threshold in Section 12.
+\item R.\ L.\ Frank and J.\ W.\ Peteranderl, \href{https://arxiv.org/abs/2308.07917v2}{Degenerate Stability of the Caffarelli--Kohn--Nirenberg Inequality along the Felli--Schneider Curve}. Theorem 1 gives quartic stability in the corresponding noncompact problem. The finite-period estimates here treat an additional subtraction of the squared mean.
+\item P.\ Rajamanickam, \href{https://arxiv.org/abs/2508.17982v4}{Taylor dispersion and large-deviation structure in stagnation-point flows without homogenisation}. Related application of a transverse spectral problem to stretched flows, with different dynamics.
+\end{enumerate}
+We have not found the fixed-speed periodic shear question or a solution in these sources. The outstanding issue is global optimality at intermediate elliptic parameter. No uniqueness assertion at the putative global threshold is required. This question concerns the optimized exponential moment at a specified tilt. It does not exchange optimization over shears with a Legendre transform.
+
+\subt{Credits}
+Xinglang Zhang (Independent Researcher) and Zhiqing Cui (HKUST) contributed equally as proposers. OpenAI Codex (gpt-6.3-astra high) assisted with research, analysis, programming, verification, visualization and presentation. See the archive for reproduction instructions and licenses.
+\end{document}
